@@ -1,0 +1,525 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+.app-card {
+  width: 220px;
+  margin: 10px auto;
+  padding: 10px 12px 14px;
+  background: transparent;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+}
+
+.title-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: grab;
+}
+
+.title-bar-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d3d3a;
+}
+
+.title-bar-actions {
+  display: flex;
+  gap: 4px;
+  cursor: default;
+}
+
+.pet-area {
+  position: relative;
+  width: 100%;
+}
+
+.pet-toggle {
+  position: relative;
+  width: calc(100% - 34px);
+  min-width: 0;
+  cursor: pointer;
+}
+
+.pet-toggle:active {
+  transform: translateY(1px);
+}
+
+.icon-btn {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  color: #3d3d3a;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.chest-btn {
+  position: absolute;
+  right: 0;
+  top: 118px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shop-btn {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wallet-btn {
+  position: absolute;
+  right: 0;
+  top: 78px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shop-btn:hover .shop-icon,
+.wallet-btn:hover .wallet-icon {
+  transform: translateY(-1px);
+}
+
+.shop-btn:active .shop-icon,
+.wallet-btn:active .wallet-icon {
+  transform: translateY(1px);
+}
+
+.shop-icon {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 24px;
+  border: 2px solid #3f3429;
+  border-radius: 3px 3px 5px 5px;
+  background: #d7b46a;
+  transition: transform 0.12s ease;
+}
+
+.shop-icon::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -8px;
+  width: 30px;
+  height: 9px;
+  border: 2px solid #3f3429;
+  border-radius: 5px 5px 2px 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d9534f 0 6px,
+    #f8f0d7 6px 12px
+  );
+}
+
+.shop-icon::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: -2px;
+  width: 8px;
+  height: 12px;
+  border: 2px solid #3f3429;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: #8dbf78;
+}
+
+.wallet-icon {
+  position: relative;
+  display: block;
+  width: 29px;
+  height: 23px;
+  border: 2px solid #3d2d24;
+  border-radius: 5px;
+  background: #9a5f3b;
+  transition: transform 0.12s ease;
+}
+
+.wallet-icon::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: -5px;
+  width: 18px;
+  height: 8px;
+  border: 2px solid #3d2d24;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: #c08a4d;
+}
+
+.wallet-icon::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 7px;
+  width: 12px;
+  height: 9px;
+  border: 2px solid #3d2d24;
+  border-radius: 5px 0 0 5px;
+  background: #d8ad4b;
+}
+
+.shop-popover {
+  position: absolute;
+  right: 35px;
+  top: 28px;
+  min-width: 84px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  background: rgba(238, 240, 232, 0.92);
+  color: #2c2c2a;
+  text-align: center;
+  cursor: default;
+}
+
+.shop-title,
+.shop-price {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.shop-buy-btn {
+  width: 100%;
+  margin: 3px 0;
+  padding: 5px 4px;
+  border: none;
+  border-radius: 8px;
+  background: #e0e4d4;
+  color: #2c2c2a;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.shop-buy-btn:hover:not(:disabled) {
+  background: #d4dbc4;
+}
+
+.shop-buy-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wallet-popover {
+  position: absolute;
+  right: 35px;
+  top: 74px;
+  min-width: 62px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(238, 240, 232, 0.92);
+  color: #2c2c2a;
+  text-align: center;
+  cursor: default;
+}
+
+.wallet-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.wallet-amount {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.chest-btn:hover .chest-icon {
+  transform: translateY(-1px);
+}
+
+.chest-btn:active .chest-icon {
+  transform: translateY(1px);
+}
+
+.chest-icon {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 26px;
+  transition: transform 0.12s ease;
+}
+
+.chest-lid,
+.chest-body {
+  position: absolute;
+  left: 2px;
+  width: 26px;
+  border: 2px solid #4a2d1b;
+}
+
+.chest-lid {
+  top: 1px;
+  height: 9px;
+  border-radius: 8px 8px 2px 2px;
+  background: #9f6a32;
+}
+
+.chest-body {
+  bottom: 1px;
+  height: 17px;
+  border-radius: 2px 2px 5px 5px;
+  background: #7b4a24;
+}
+
+.chest-body::before,
+.chest-body::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 4px;
+  background: #d8ad4b;
+}
+
+.chest-body::before {
+  left: 4px;
+}
+
+.chest-body::after {
+  right: 4px;
+}
+
+.chest-lock {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  z-index: 1;
+  width: 7px;
+  height: 8px;
+  border-radius: 2px;
+  background: #f0c75e;
+  border: 1px solid #4a2d1b;
+}
+
+.pet-tooltip {
+  width: 190px;
+  max-height: 0;
+  margin: 0 auto;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: max-height 0.15s ease, opacity 0.15s ease, padding 0.15s ease, transform 0.15s ease;
+}
+
+.pet-toggle:hover .pet-tooltip {
+  max-height: 48px;
+  padding: 2px 8px 8px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mood-message {
+  margin: 0;
+  font-size: 12px;
+  color: #555;
+  text-align: center;
+}
+
+.sleep-timer {
+  margin: 3px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #3d3d3a;
+  text-align: center;
+}
+
+.settings-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin-bottom: 10px;
+  cursor: default;
+}
+
+.settings-title {
+  margin: 0 0 1px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3d3d3a;
+  text-align: center;
+}
+
+.new-pet-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.settings-toggle {
+  font-weight: 700;
+}
+
+.settings-field {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #3d3d3a;
+}
+
+.settings-input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #2c2c2a;
+  font-size: 12px;
+}
+
+.settings-color {
+  width: 100%;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+}
+
+.settings-btn {
+  width: 100%;
+  padding: 6px 4px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(238, 240, 232, 0.92);
+  color: #2c2c2a;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settings-btn:hover {
+  background: rgba(224, 228, 212, 0.94);
+}
+
+.settings-btn.danger {
+  color: #7a2626;
+}
+
+.stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-label {
+  width: 64px;
+  font-size: 11px;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.stat-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background: #6fae5e;
+  transition: width 0.4s ease;
+}
+
+.stat-fill.stat-low {
+  background: #e0a83a;
+}
+
+.stat-fill.stat-critical {
+  background: #d35454;
+}
+
+.actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.action-btn {
+  padding: 6px 4px;
+  font-size: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #eef0e8;
+  color: #2c2c2a;
+  cursor: pointer;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: #e0e4d4;
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.action-btn.primary {
+  background: #6fae5e;
+  color: white;
+  grid-column: 1 / -1;
+}
+
+.game-over {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

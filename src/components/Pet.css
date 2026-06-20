@@ -1,0 +1,38 @@
+.pet-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+}
+
+.pet-bounce {
+  animation: pet-bounce 1.8s ease-in-out infinite;
+}
+
+.pet-breathing {
+  animation: pet-breathing 3s ease-in-out infinite;
+}
+
+.pet-dead {
+  opacity: 0.75;
+}
+
+@keyframes pet-bounce {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-6px) scaleY(1.03); }
+}
+
+@keyframes pet-breathing {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.pet-zzz {
+  animation: pet-zzz-float 2.4s ease-in-out infinite;
+}
+
+@keyframes pet-zzz-float {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
